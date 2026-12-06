@@ -25,7 +25,7 @@ In this file, "base" is the last synced commit and "target" is the upstream comm
    - `collided`: upstream added a file at a path aileron already uses. Merge it by hand.
 6. Resolve every conflict per [Resolving a conflict](#resolving-a-conflict). Resolve the lead files listed under [Fan-out](#fan-out) first, even when you do not fan out, because the other files cite their rules and defaults. With more than about ten conflicted files, fan out.
 7. Run `npm run check` and fix each problem it lists, until it reports `0 problems`. It lists leftover Cursor terms, broken links, unknown slash commands, README table drift, and wrong counts. Fix a Cursor term per the [translation table](#translation-table).
-8. Make sure no conflict marker is left. `git grep -n -e '^<<<<<<< aileron' -e '^>>>>>>> pstack'` prints nothing.
+8. Make sure no conflict marker is left. `git grep -n -e '^<<<<<<< aileron' -e '^>>>>>>> pstack' -- ':!.claude/skills/sync-pstack'` prints nothing. The exclusion skips this file's own conflict example.
 9. Run the tests. Install dependencies first, because `node_modules/` is gitignored.
    - `cd skills/aileron/scripts && bun install && bun test watch-pr`
    - `cd skills/statechart/scripts && npm install --no-package-lock && TMPDIR="$(cd "$TMPDIR" && pwd -P)/" npm test`. On macOS, `TMPDIR` is a `/var/...` symlink, and one upstream symlink test fails unless `TMPDIR` is the resolved `/private/var/...` path. Tests that need `TLA2TOOLS` skip.
@@ -81,6 +81,7 @@ The script's `TERMS` table renames the entries marked "script" before the merge,
 | `AskQuestion` | `AskUserQuestion` | script |
 | `~/.cursor/rules/pstack-models.mdc` | `~/.claude/aileron-models.md` | script |
 | `.cursor/skills/`, `~/.cursor/skills/` | `.claude/skills/`, `~/.claude/skills/` | script |
+| `.cursor/rules/`, meaning project rules | `.claude/rules/` | script |
 | `Task` tool, `Task` call, `Task` spawn, `Task` subagent | `Agent` tool, Agent call, Agent spawn, Agent subagent | script |
 | "the rule", meaning the models file | "the models file" | |
 | `auto`, `inherit-parent` as a model | `inherit`, which means "omit `model`" | |
