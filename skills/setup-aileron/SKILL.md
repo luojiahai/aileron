@@ -19,11 +19,13 @@ aileron writes efforts `low`, `medium`, `high`, and `xhigh`. No role runs above 
 
 The default role values are the file shape in step 5. If `~/.claude/aileron-models.md` already exists, read it and treat its `budget:` line and its role values as the current choices. Otherwise start from the defaults. A line whose role is not in step 5, such as `how explorer`, `how explainer`, `why investigators`, `why synthesizer`, `reflect tooling`, `reflect judgment, divergent, synthesizer`, or `architect runners`, is from a retired role. Drop it.
 
-A file without the `# defaults: 1` line comes from an older setup. That setup wrote a line for every role, so some of its values are old defaults, not choices. Before step 3, replace these values:
+A file without a `# defaults:` line comes from the oldest setup. That setup wrote a line for every role, so some of its values are old defaults, not choices. Before step 3, replace these values:
 
 - `judgment and prose: fable`, `bulk: sonnet`, `feature, refactoring: sonnet`, and `swarm workers: sonnet` take the role's step 5 default.
 - A panel list (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`) of exactly `fable, opus, sonnet` takes the role's step 5 list.
 - `budget: max` becomes `budget: xhigh`, and an entry's `@max` becomes `@xhigh`.
+
+A file with the `# defaults: 1` line, or with none, ran the panel `sonnet` seat at `high`. In a panel role, its `sonnet@high` entry is an old default and becomes `sonnet@xhigh`. A `sonnet` entry at any other effort is the user's choice and stays.
 
 Every other value is the user's choice and stays, including every `inherit`. Tell the user which values you replaced.
 
@@ -35,7 +37,7 @@ Every other value is the user's choice and stays, including every `inherit`. Tel
 - `medium (high effort)`
 - `small (medium effort)`
 
-**(b) Apply it.** Each role has a target effort, its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two, on the ladder `xhigh` > `high` > `medium` > `low`. A target at `low` stays there. Most defaults are at `xhigh`, and each budget label names where those land. So `medium` turns `opus@xhigh` into `opus@high` and `opus@high` into `opus@medium`. Write each entry with its target as an `@effort` suffix, panel entries included. A role the user changed keeps its tier and takes the target effort. An `inherit` entry carries no suffix. The `budget:` line records the effort the label names, for entries the user writes without a suffix.
+**(b) Apply it.** Each role has a target effort, its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two, on the ladder `xhigh` > `high` > `medium` > `low`. A target at `low` stays there. Most defaults are at `xhigh`, and each budget label names where those land. So `medium` turns `opus@xhigh` into `opus@high` and `opus@high` into `opus@medium`. In a panel role, each entry takes its own target from its default entry, so `medium` writes `fable@medium, opus@medium, sonnet@high`. Write each entry with its target as an `@effort` suffix, panel entries included. A role the user changed keeps its tier and takes the target effort. An `inherit` entry carries no suffix. The `budget:` line records the effort the label names, for entries the user writes without a suffix.
 
 **(c) Ask per role and confirm.** Show every role with its tier and effort, and list each line step 2 dropped or replaced. Ask with `AskUserQuestion` whether to accept as-is or change specific roles, offering the valid tiers at `xhigh` or below. Group the roles so the user answers a handful of questions:
 
@@ -52,13 +54,13 @@ Every entry written must be one of the five valid tiers, optionally followed by 
 
 ### 5. Write the file
 
-Write `~/.claude/aileron-models.md` with the `# defaults: 1` line, a `budget:` line with the effort the chosen label names, and one line per role, using the same labels the skills use. Overwrite the whole file so re-runs stay idempotent. Shape, at `large`:
+Write `~/.claude/aileron-models.md` with the `# defaults: 2` line, a `budget:` line with the effort the chosen label names, and one line per role, using the same labels the skills use. Overwrite the whole file so re-runs stay idempotent. Shape, at `large`:
 
 ```
 # aileron model configuration. One line per role. Delete a line to fall back to the skill default.
 # `inherit` as a value: the role runs on the parent session model (omit `model` on the Agent call). Inherit entries in a panel list still count toward its fan-out.
 # `tier@effort` sets that entry's effort. `budget:` sets the effort of every entry without a suffix.
-# defaults: 1
+# defaults: 2
 budget: xhigh
 code: opus@xhigh
 judgment and prose: opus@xhigh
@@ -67,10 +69,10 @@ feature, refactoring: opus@xhigh
 bug-fix: opus@xhigh
 perf-issue: opus@xhigh
 hillclimb: opus@xhigh
-arena runners: fable@high, opus@high, sonnet@high
-arena cross-judge pool: fable@high, opus@high, sonnet@high
+arena runners: fable@high, opus@high, sonnet@xhigh
+arena cross-judge pool: fable@high, opus@high, sonnet@xhigh
 swarm workers: opus@high
-interrogate reviewers: fable@high, opus@high, sonnet@high
+interrogate reviewers: fable@high, opus@high, sonnet@xhigh
 ```
 
 Format rules the skills rely on: one role per line, `<role label>: <value>` with panel values comma-separated, `#` lines ignored. Each entry is `<tier>` or `<tier>@<effort>`. `budget: <effort>` is not a role. A skill looks up its role label, splits the value on commas, and splits each entry at `@`. The tier is `model` on the Agent call and the effort is `effort`. An entry with no suffix takes the `budget:` effort, and with no budget its default's effort. A missing line means the skill's inline default.
