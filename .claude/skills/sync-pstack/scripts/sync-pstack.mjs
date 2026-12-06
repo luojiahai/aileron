@@ -40,6 +40,7 @@ const TOKEN = (word) => new RegExp(`(?<![\\w-])${word}(?![\\w-])`, "g");
 const TERMS = [
   [/~\/\.cursor\/rules\/pstack-models\.mdc/g, "~/.claude/aileron-models.md"],
   [/\.cursor\/skills\//g, ".claude/skills/"],
+  [/\.cursor\/rules\//g, ".claude/rules/"],
   [TOKEN("poteto-mode"), "aileron"],
   [TOKEN("poteto-agent"), "aileron-agent"],
   [TOKEN("setup-pstack"), "setup-aileron"],

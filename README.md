@@ -118,6 +118,7 @@ Every skill is also reachable with the plugin prefix, as `/aileron:<skill>`, whe
 | [`/aileron`](./skills/aileron/SKILL.md) | Default entry point for any non-trivial task. |
 | [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | You want the agent to play back your goal and the problem before it starts. Runs only when you type `/in-your-own-words`. |
 | [`/sharpen`](./skills/sharpen/SKILL.md) | You want a prompt made deeper, not bigger, before you send it. Adds what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. Hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. Doesn't do the task. Runs only when you type `/sharpen`. |
+| [`/reframe`](./skills/reframe/SKILL.md) | You can't name what you're building, so you can't ask an agent for it clearly. Starts from your files and your own words. If they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. Then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. Borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. Runs only when you type `/reframe`. |
 | [`/how`](./skills/how/SKILL.md) | You want a walkthrough of how a subsystem works. |
 | [`/why`](./skills/why/SKILL.md) | You want to know why something was built this way. Answers from the record, not the code. Reads the commits and PR discussions that introduced it and each later change, and other sources when that trail is thin. Cites what the authors wrote, marks its own inferences, and says what the record does not answer. |
 | [`/recall`](./skills/recall/SKILL.md) | You're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
@@ -132,6 +133,7 @@ Every skill is also reachable with the plugin prefix, as `/aileron:<skill>`, whe
 | [`/setup-aileron`](./skills/setup-aileron/SKILL.md) | You want to pick which models aileron uses per role and at what reasoning budget. Writes `~/.claude/aileron-models.md`. |
 | [`/reflect`](./skills/reflect/SKILL.md) | A long task landed and you want the recipe captured as a skill edit. |
 | [`/correct`](./skills/correct/SKILL.md) | You keep correcting agents for the same mistakes. Mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and CI, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
+| [`/no-prose`](./skills/no-prose/SKILL.md) | You want to cut agent-facing markdown bloat. Inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
 | [`/teach`](./skills/teach/SKILL.md) | You want to actually understand a change or subsystem, not just have it summarized. Runs how + why and weaves one plain explanation, built up diagram by diagram. |
 | [`/tdd`](./skills/tdd/SKILL.md) | You're fixing a bug and there's a cheap local test path. Write the failing test first, then the fix. |
 | [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | You ran a benchmark or measured a speedup or regression. Vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
@@ -143,7 +145,7 @@ Every skill is also reachable with the plugin prefix, as `/aileron:<skill>`, whe
 | [`/maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | Your verify skill's feature map has drifted from the app. Source wave + one live pass, at most one PR of proven corrections. |
 | [`/create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | Tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. Verifies one property with the tool that fits and generates a project-local skill to recheck it on every change. |
 | [`/maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | Code your formal verification covers has changed since it was last checked. Updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code. |
-| [`/statechart`](./skills/statechart/SKILL.md) | Someone who owns the behavior needs to see it, not read a spec. Checks a TLA+ model, draws what the user sees as a Mermaid statechart, marks each state that breaks a rule, and gives the shortest path to each one. |
+| [`/statechart`](./skills/statechart/SKILL.md) | Someone who owns the behavior or proof needs to see it, not read a spec. Checks a TLA+ model or a Lean 4 proof, draws it as Mermaid, marks each rule break or unproven gap, and gives the shortest path to each one. |
 | [`/unslop`](./skills/unslop/SKILL.md) | You're cleaning up writing. Removes AI tells. |
 | [`/bro`](./skills/bro/SKILL.md) | You want the last message restated in plain human language, no jargon. |
 | [`/technical-writing`](./skills/technical-writing/SKILL.md) | Layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
@@ -189,6 +191,7 @@ unslop:            can we unslop and tighten the new changes?
 reflect:           /reflect that took too long. capture what we learned so the next run doesn't
                    repeat it.
 correct:           /correct
+no-prose:          /no-prose
 show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
 automate-me:       /automate-me
 ```
@@ -272,7 +275,7 @@ When a default changes, a file written before the change still pins the old defa
 
 aileron is a fork of poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted and extended for Claude Code. MIT.
 
-Last synced with pstack at [`2f87c85`](https://github.com/cursor/plugins/commit/2f87c85) (2026-11-16).
+Last synced with pstack at [`ab87fbc`](https://github.com/cursor/plugins/commit/ab87fbc) (2026-12-05).
 
 To sync again, follow the project's [sync-pstack skill](./.claude/skills/sync-pstack/SKILL.md). Its script, `.claude/skills/sync-pstack/scripts/sync-pstack.mjs`, three-way merges each upstream change into this tree and renames the Cursor names that have one aileron spelling. The skill covers resolving the conflicts it leaves, the translation table, and the checks.
 
