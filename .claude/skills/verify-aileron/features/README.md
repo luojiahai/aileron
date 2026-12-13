@@ -7,7 +7,7 @@ Maintained source for verifying aileron's user-facing behavior. Read this index,
 - Logged in to Claude Code (`claude` starts interactively without a `/login` prompt).
 - Drive from a scratch cwd outside the repo (the helper does this); never from the repo, where the cached installed copy is also enabled.
 - `RUN_ID` set for the run so evidence groups under `.claude/skills/verify-aileron/artifacts/<RUN_ID>/`.
-- `aileron-verify.sh doctor` reports one aileron plugin at this checkout's path and version, 58 slash commands, both agents.
+- `aileron-verify.sh doctor` reports one aileron plugin at this checkout's path and version, 59 slash commands, both agents.
 - Node ≥ 18 on PATH (for `scripts/sync-version.mjs`).
 
 ## Driving conventions
