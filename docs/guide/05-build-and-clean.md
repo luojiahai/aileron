@@ -42,7 +42,7 @@ Sometimes you want the cause before any fix. For a live symptom, such as a leak,
 
 ## Scope, build, and review a change to existing code
 
-In existing code, an oversized diff usually comes from scope that nobody wrote down. This flow settles the scope first. You make the calls at five checkpoints, and the agent does the rest.
+Settle the scope before the build. You decide at five checkpoints and run the review commands in step 6.
 
 1. Run [`/scope`](../../skills/scope/SKILL.md) in the repo and describe the change in a sentence or two:
 
@@ -50,25 +50,25 @@ In existing code, an oversized diff usually comes from scope that nobody wrote d
    /scope add retry with backoff to the webhook sender.
    ```
 
-   Before it asks anything, the agent finds the precedent, the files the change touches, and the test command.
-2. **Checkpoint 1.** Answer the rounds of questions. Reply `yes` to accept every recommendation, or name the numbers you'd change. Put each edge case you don't need in Non-goals.
-3. **Checkpoint 2.** Confirm the diff outline and the budget. Cut scope here, where a cut costs one sentence. The agent then writes `tasks/<slug>.md`. Read its Precedent, Non-goals, and Tests sections, and edit the file if one is wrong.
-4. Start a new session and build from the file. The new session keeps the ideas you rejected in the interview out of the build.
+   The agent sends a subagent to find the precedent, the files the change likely touches, and the test command. Questions that depend on what the subagent finds wait for its report.
+2. **Checkpoint 1.** Answer the rounds of questions. Reply `yes` to accept every recommendation, or name the numbers you'd change. For each edge case you don't need, accept the Non-goals option.
+3. **Checkpoint 2.** Confirm the diff outline and the Budget. If you want less scope, say so before you confirm. The agent then writes the scope file to the path you named, or to `tasks/<slug>.md`, and prints the command to run next. Read the file's Precedent, Non-goals, and Tests sections. If one is wrong, edit the file.
+4. Start a new session, so the build sees the scope file and not the interview. Run the command the agent printed, for example:
 
    ```text
    /aileron implement tasks/webhook-retry.md
    ```
 
-   `/aileron` treats the file as the contract. It still picks the playbook the task needs, so a bug gets a reproduction first. It follows the precedent instead of running `/architect` or `/arena`. It builds only the diff outline and writes only the tests the file lists.
-5. **Checkpoint 3.** Answer a stop if one comes. The build stops and asks when it needs a file outside the outline, a new dependency, or a public API change. It also stops when an acceptance criterion can't be met as written. Answer it, or edit the scope file and run the build again.
-6. Review the diff before you read the code:
-   - Compare the diff with the scope file. Check `git diff --stat` against the budget, and check the touched files against the outline.
-   - Run Claude Code's built-in `simplify` command to catch missed reuse and extra layers.
-   - For a risky change, or one you won't read line by line, run `/interrogate review this pr`. [Break it with `/interrogate`](./04-design.md#break-it-with-interrogate) explains what it proves. For a small diff, Claude Code's built-in `code-review` command is enough.
-7. **Checkpoint 4.** Read the result in this order: the evidence for each acceptance criterion, the diff size against the budget, the review findings, and then the code. Merge, or reply with what to change.
-8. **Checkpoint 5.** When you correct the same mistake in two tasks, run [`/correct`](../../skills/correct/SKILL.md) to turn the correction into a check.
+   `/aileron` treats the file as the contract and still picks the playbook the task needs, so a bug gets a reproduction first. The Precedent replaces `/architect` and `/arena`. The build covers only the diff outline and the tests the file lists. At the end, `/aileron` opens a PR.
+5. **Checkpoint 3.** If the agent stops to ask, answer it. You can also edit the scope file and run the command again in a new session. The agent stops on each condition in the file's "Stop and ask if" section, and before it goes over the Budget. By default, the conditions are a file outside the diff outline, a new dependency, a public API change, and an acceptance criterion that can't be met as written.
+6. Check the PR against the scope file and run the review commands before you read the code line by line:
+   - Run `gh pr diff <pr> --stat`. Compare the files with the diff outline, and the line count with the Budget.
+   - On the PR's branch, run Claude Code's `simplify` command. It applies its fixes, so commit and push them, then check the diff size again.
+   - For a risky change, or one you won't read line by line, run `/interrogate review this pr`. [Break it with `/interrogate`](./04-design.md#break-it-with-interrogate) explains what it proves. For a small diff, run Claude Code's `code-review` command with the PR number.
+7. **Checkpoint 4.** Read the PR in this order: its Verification section against each acceptance criterion, the diff size against the Budget, the review findings, and then the code. If a criterion has no evidence, ask for it. Merge the PR, or reply with what to change.
+8. **Checkpoint 5.** When you correct the same mistake twice, run [`/correct`](../../skills/correct/SKILL.md) and name the mistake. It fixes the mistake at the highest level that works: the architecture, then a type or a lint, then a test, with docs last.
 
-Skip `/scope` for a typo or a one-line config change. For a large change, scope one slice at a time, with one scope file and one PR per slice. The `tasks/` folder stays untracked, and `/aileron` keeps it out of its commits. Add the folder to `.gitignore`, or commit the scope files if you want a record of what you agreed.
+Skip `/scope` for a typo or a one-line config change. For a large change, scope one slice at a time, with one scope file and one PR per slice. `/scope` doesn't commit the scope file. If you want a record of what you agreed, commit the file. Otherwise, add `tasks/` to `.gitignore`.
 
 ## Write the failing test first with `/tdd`
 
