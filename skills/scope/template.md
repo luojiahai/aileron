@@ -14,7 +14,7 @@
 
 ## Acceptance criteria
 
-- [ ] AC1. <Observable behavior.> Verify with <test name, command, or manual step>.
+- [ ] AC1. <Observable behavior.> Verify with <test name, or a manual step if no test can reach it>.
 
 ## Non-goals
 
@@ -28,7 +28,7 @@
 
 ## Tests
 
-One test per acceptance criterion, in `<existing test file>`. No other tests.
+One test per acceptance criterion that a test can reach, in `<test file>`. No other tests.
 
 ## Budget
 
