@@ -40,6 +40,36 @@ Sometimes you want the cause before any fix. For a live symptom, such as a leak,
 /aileron here's a cpuprofile from the slow startup. tell me where the time goes and which source lines own it. no fix yet.
 ```
 
+## Scope, build, and review a change to existing code
+
+In existing code, an oversized diff usually comes from scope that nobody wrote down. This flow settles the scope first. You make the calls at five checkpoints, and the agent does the rest.
+
+1. Run [`/scope`](../../skills/scope/SKILL.md) in the repo and describe the change in a sentence or two:
+
+   ```text
+   /scope add retry with backoff to the webhook sender.
+   ```
+
+   Before it asks anything, the agent finds the precedent, the files the change touches, and the test command.
+2. **Checkpoint 1.** Answer the rounds of questions. Reply `yes` to accept every recommendation, or name the numbers you'd change. Put each edge case you don't need in Non-goals.
+3. **Checkpoint 2.** Confirm the diff outline and the budget. Cut scope here, where a cut costs one sentence. The agent then writes `tasks/<slug>.md`. Read its Precedent, Non-goals, and Tests sections, and edit the file if one is wrong.
+4. Start a new session and build from the file. The new session keeps the ideas you rejected in the interview out of the build.
+
+   ```text
+   /aileron implement tasks/webhook-retry.md
+   ```
+
+   `/aileron` treats the file as the contract. It still picks the playbook the task needs, so a bug gets a reproduction first. It follows the precedent instead of running `/architect` or `/arena`. It builds only the diff outline and writes only the tests the file lists.
+5. **Checkpoint 3.** Answer a stop if one comes. The build stops and asks when it needs a file outside the outline, a new dependency, or a public API change. It also stops when an acceptance criterion can't be met as written. Answer it, or edit the scope file and run the build again.
+6. Review the diff before you read the code:
+   - Compare the diff with the scope file. Check `git diff --stat` against the budget, and check the touched files against the outline.
+   - Run Claude Code's built-in `simplify` command to catch missed reuse and extra layers.
+   - For a risky change, or one you won't read line by line, run `/interrogate review this pr`. [Break it with `/interrogate`](./04-design.md#break-it-with-interrogate) explains what it proves. For a small diff, Claude Code's built-in `code-review` command is enough.
+7. **Checkpoint 4.** Read the result in this order: the evidence for each acceptance criterion, the diff size against the budget, the review findings, and then the code. Merge, or reply with what to change.
+8. **Checkpoint 5.** When you correct the same mistake in two tasks, run [`/correct`](../../skills/correct/SKILL.md) to turn the correction into a check.
+
+Skip `/scope` for a typo or a one-line config change. For a large change, scope one slice at a time, with one scope file and one PR per slice. The `tasks/` folder stays untracked, and `/aileron` keeps it out of its commits. Add the folder to `.gitignore`, or commit the scope files if you want a record of what you agreed.
+
 ## Write the failing test first with `/tdd`
 
 When a bug has a cheap local test path, the whole prompt can be two words:
