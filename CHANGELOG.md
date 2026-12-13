@@ -1,5 +1,15 @@
 # aileron
 
+## 0.5.0
+
+### Minor Changes
+
+- [#19](https://github.com/luojiahai/aileron/pull/19) [`a322947`](https://github.com/luojiahai/aileron/commit/a322947375bf7c5c7b8f7bab07358673114851ef) Thanks [@luojiahai](https://github.com/luojiahai)! - Add `/scope`, which finds the precedent in your repo, asks rounds of numbered questions that each recommend the smallest change, and writes a scope file with the goal, acceptance criteria, non-goals, diff outline, test list, budget, and stop conditions. `/aileron implement <file>` treats that file as the contract. It follows the precedent instead of running `architect` or `arena`, builds only the diff outline, and writes one test per acceptance criterion.
+
+### Patch Changes
+
+- [#21](https://github.com/luojiahai/aileron/pull/21) [`44278df`](https://github.com/luojiahai/aileron/commit/44278df5498493c628ca5bde90a9914bbebb1201) Thanks [@luojiahai](https://github.com/luojiahai)! - Fix four gaps in `/scope` found in review. A scope file no longer pulls a bug fix into the Feature playbook, so the bug is still reproduced first. The delegate's kickoff now carries the scope file's stop conditions as an override of worker.md, so a delegate stops instead of choosing. In a repo with no tests, `/scope` recommends a test file that uses the language's built-in runner instead of manual checks. Each round of questions ends with one line that accepts every recommendation.
+
 ## 0.4.0
 
 ### Minor Changes
