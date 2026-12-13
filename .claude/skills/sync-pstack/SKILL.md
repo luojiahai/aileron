@@ -136,6 +136,7 @@ Keep these unless the user decides otherwise. Add a row for each new divergence,
 | The models file has a `# defaults: N` marker that counts aileron's own generations | counts upstream's | aileron's default history differs from upstream's. |
 | Sticky mode and its `UserPromptSubmit` hook | neither | `/aileron` stays on for the session, and the hook repeats the reminder on each prompt. |
 | Claude Code terms throughout, Opus-first defaults | Cursor terms | aileron is a Claude Code plugin. |
+| `/scope`, its scope-file trigger in the Non-negotiables of `skills/aileron/SKILL.md`, and its section in `docs/guide/05-build-and-clean.md` | neither | aileron's flow for changes to existing code. The trigger relies on three upstream rules: `worker.md` lets a kickoff override it "in so many words", the Feature playbook's arena step, and the Bug fix playbook. When a sync changes any of them, recheck the trigger. |
 
 ## What aileron skips
 
