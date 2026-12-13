@@ -19,11 +19,11 @@ In this file, "base" is the last synced commit and "target" is the upstream comm
    - `merged`: clean three-way merges. Cursor terms the script does not rename can still be in them.
    - `conflicted`: each file with its count of conflict hunks and conflict lines.
    - `added`: new upstream files, written with the script's renames. With 40 or more, the report lists only their top two path levels. List the files with `git status --short --untracked-files=all`.
-   - `deleted`: files upstream deleted. The script deleted aileron's copy.
+   - `deleted`: files upstream deleted. The script deleted aileron's copy. If a deleted file held a [deliberate divergence](#deliberate-divergences), move that content to upstream's replacement.
    - `skipped`: Cursor-only upstream paths. See [What aileron skips](#what-aileron-skips).
    - `absent`: upstream changed a file that aileron does not have. Port the change only if aileron needs it.
    - `collided`: upstream added a file at a path aileron already uses. Merge it by hand.
-6. Resolve every conflict per [Resolving a conflict](#resolving-a-conflict). Resolve the lead files listed under [Fan-out](#fan-out) first, even when you do not fan out, because the other files cite their rules and defaults. With more than about ten conflicted files, fan out.
+6. Resolve every conflict per [Resolving a conflict](#resolving-a-conflict). Resolve the lead files listed under [Fan-out](#fan-out) first, even when you do not fan out, because the other files cite their rules and defaults. With more than about ten conflicted files, fan out. After every file is resolved, check the report for `skills/aileron/SKILL.md`, `skills/aileron/worker.md`, `feature.md`, `bug-fix.md`, and `perf-issue.md` under `merged` or `conflicted`. If one is listed, reread the scope-file trigger in `skills/aileron/SKILL.md` against the file's new text. Make sure each rule the trigger overrides still exists with the same meaning. If one changed, fix the trigger and `docs/guide/05-build-and-clean.md` together.
 7. Run `npm run check` and fix each problem it lists, until it reports `0 problems`. It lists leftover Cursor terms, broken links, unknown slash commands, README table drift, and wrong counts. Fix a Cursor term per the [translation table](#translation-table).
 8. Make sure no conflict marker is left. `git grep -n -e '^<<<<<<< aileron' -e '^>>>>>>> pstack' -- ':!.claude/skills/sync-pstack'` prints nothing. The exclusion skips this file's own conflict example.
 9. Run the tests. Install dependencies first, because `node_modules/` is gitignored.
@@ -136,7 +136,7 @@ Keep these unless the user decides otherwise. Add a row for each new divergence,
 | The models file has a `# defaults: N` marker that counts aileron's own generations | counts upstream's | aileron's default history differs from upstream's. |
 | Sticky mode and its `UserPromptSubmit` hook | neither | `/aileron` stays on for the session, and the hook repeats the reminder on each prompt. |
 | Claude Code terms throughout, Opus-first defaults | Cursor terms | aileron is a Claude Code plugin. |
-| `/scope`, its scope-file trigger in the Non-negotiables of `skills/aileron/SKILL.md`, and its section in `docs/guide/05-build-and-clean.md` | neither | aileron's flow for changes to existing code. The trigger relies on three upstream rules: `worker.md` lets a kickoff override it "in so many words", the Feature playbook's arena step, and the Bug fix playbook. When a sync changes any of them, recheck the trigger. |
+| `/scope`. Its other pieces: the scope-file trigger in the Non-negotiables of `skills/aileron/SKILL.md`, the "Scope, build, and review a change to existing code" section of `docs/guide/05-build-and-clean.md`, the `/scope` paragraph in `docs/guide/02-aileron.md`, the `/scope` mention in `docs/guide/README.md`, and the `/scope` credit line in `README.md` | neither | `/scope` is aileron's flow for changes to existing code. The trigger overrides upstream text in the Code bullet and the "Starting any agent" bullet of `skills/aileron/SKILL.md`, in `worker.md`, in Feature steps 2 and 4, in Bug fix, and in Perf issue step 3. |
 
 ## What aileron skips
 
