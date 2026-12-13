@@ -86,7 +86,7 @@ For a change to an existing codebase, run [`/scope`](../../skills/scope/SKILL.md
 /scope add retry with backoff to the webhook sender.
 ```
 
-The agent finds the code that already does something similar and asks only what the code can't answer. Each question comes with a recommended answer that leans to the smallest change, and each edge case can go in the non-goals. When you confirm, it writes a scope file with the goal, acceptance criteria, non-goals, diff outline, test list, budget, and stop conditions. Then run `/aileron implement tasks/<slug>.md`. aileron treats the file as the contract and follows the precedent instead of designing a new shape.
+The agent finds the code that already does something similar and asks only what the code can't answer. Each question comes with a recommended answer that leans to the smallest change, and you can put each edge case in Non-goals. When you confirm, it writes a scope file with the goal, acceptance criteria, Non-goals, diff outline, test list, budget, and stop conditions. Then run the `/aileron implement` command it prints. aileron treats the file as the contract and follows the precedent instead of designing a new shape. [Scope, build, and review a change to existing code](./05-build-and-clean.md#scope-build-and-review-a-change-to-existing-code) walks through the whole flow and the points where you decide.
 
 ## Follow up short
 
