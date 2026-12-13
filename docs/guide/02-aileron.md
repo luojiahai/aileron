@@ -80,6 +80,14 @@ When you can't name what you're after, run [`/reframe`](../../skills/reframe/SKI
 
 The agent gives 8 to 12 expert terms, ranked by how much each would change what you build. Each comes with the part of your description it names, a real project that uses it, with the link checked, and what it lets you ask an agent for. It also borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, and says where each analogy breaks. Then it rewrites your description with the new words. Send the rewrite, or run `/sharpen` on it.
 
+For a change to an existing codebase, run [`/scope`](../../skills/scope/SKILL.md) first and answer its rounds of questions:
+
+```text
+/scope add retry with backoff to the webhook sender.
+```
+
+The agent finds the code that already does something similar and asks only what the code can't answer. Each question comes with a recommended answer that leans to the smallest change, and each edge case can go in the non-goals. When you confirm, it writes a scope file with the goal, acceptance criteria, non-goals, diff outline, test list, budget, and stop conditions. Then run `/aileron implement tasks/<slug>.md`. aileron treats the file as the contract and follows the precedent instead of designing a new shape.
+
 ## Follow up short
 
 When the conversation already carries the context, the prompt shrinks to almost nothing. All of these are enough:

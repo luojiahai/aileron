@@ -118,6 +118,7 @@ Every skill is also reachable with the plugin prefix, as `/aileron:<skill>`, whe
 | [`/aileron`](./skills/aileron/SKILL.md) | Default entry point for any non-trivial task. |
 | [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | You want the agent to play back your goal and the problem before it starts. Runs only when you type `/in-your-own-words`. |
 | [`/sharpen`](./skills/sharpen/SKILL.md) | You want a prompt made deeper, not bigger, before you send it. Adds what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. Hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. Doesn't do the task. Runs only when you type `/sharpen`. |
+| [`/scope`](./skills/scope/SKILL.md) | You have a change to make in an existing codebase and want its scope pinned before any code. Finds the precedent in your repo, then asks rounds of numbered questions, each with a recommended answer that leans to the smallest change and offers to leave edge cases out. Writes a scope file with the goal, acceptance criteria, non-goals, diff outline, test list, budget, and stop conditions. `/aileron implement <file>` then builds only that. Runs only when you type `/scope`. |
 | [`/reframe`](./skills/reframe/SKILL.md) | You can't name what you're building, so you can't ask an agent for it clearly. Starts from your files and your own words. If they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. Then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. Borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. Runs only when you type `/reframe`. |
 | [`/how`](./skills/how/SKILL.md) | You want a walkthrough of how a subsystem works. |
 | [`/why`](./skills/why/SKILL.md) | You want to know why something was built this way. Answers from the record, not the code. Reads the commits and PR discussions that introduced it and each later change, and other sources when that trail is thin. Cites what the authors wrote, marks its own inferences, and says what the record does not answer. |
@@ -274,6 +275,8 @@ When a default changes, a file written before the change still pins the old defa
 ## Credits
 
 aileron is a fork of poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted and extended for Claude Code. MIT.
+
+`/scope` adapts the interview loop of the `grilling` skill in [mattpocock/skills](https://github.com/mattpocock/skills), last compared at plugin version 1.3.1. MIT.
 
 Last synced with pstack at [`ab87fbc`](https://github.com/cursor/plugins/commit/ab87fbc) (2026-12-05).
 
